@@ -53,3 +53,9 @@ Esempio completo: esempi/guerra_emu_capcut.html + musica_comica_capcut.py + paro
 - Musica allegra (marcia/pizzicato) + whoosh, pop, rullo di tamburi, trombetta triste, fanfara. Musica con sidechaincompress sotto la voce.
 - Voce: Cartesia Giancarlo speed 1.0 senza abbassare il tono.
 Per horror/mistero restare sullo stile buio di 333_ep2.html.
+
+## Vendite del kit (deciso il 6/12)
+- NIENTE sconti: l'utente ha detto no per ora. Non creare codici sconto.
+- Ogni giorno UNO dei 3 video finisce con: "Vuoi creare storie così? Il kit è nel profilo" (oltre alla domanda per i commenti).
+- Per ogni video scrivi anche il testo di un COMMENTO DA FISSARE, che l'utente incolla e fissa su TikTok, per esempio:
+  "Parte 2 domani 👀 Vuoi creare storie così? Kit ReelStoria → fayebirame8888-creator.github.io/naby-faye-2d"
