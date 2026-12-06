@@ -56,6 +56,7 @@ Per horror/mistero restare sullo stile buio di 333_ep2.html.
 
 ## Vendite del kit (deciso il 6/12)
 - NIENTE sconti: l'utente ha detto no per ora. Non creare codici sconto.
-- Ogni giorno UNO dei 3 video finisce con: "Vuoi creare storie così? Il kit è nel profilo" (oltre alla domanda per i commenti).
+- NIENTE pubblicità del kit nei video (deciso dall'utente il 6/12 sera): nessun "il kit è nel profilo", nessun video promo. Solo storie belle.
+- Priorità ai contenuti: storie su malattie e condizioni (es. ADHD, come vede il mondo chi ce l'ha), storie vere, horror, comiche. Informazioni mediche corrette e verificate, tono rispettoso, nessun consiglio medico.
 - Per ogni video scrivi anche il testo di un COMMENTO DA FISSARE, che l'utente incolla e fissa su TikTok, per esempio:
-  "Parte 2 domani 👀 Vuoi creare storie così? Kit ReelStoria → fayebirame8888-creator.github.io/naby-faye-2d"
+  "Parte 2 domani 👀 Tu cosa avresti fatto?" (senza link e senza pubblicità del kit)
