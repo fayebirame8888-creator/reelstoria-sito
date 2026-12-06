@@ -41,3 +41,13 @@ Continuare le serie che funzionano (guardare analytics Metricool) + 1 storia nuo
 
 ## Onestà
 Non promettere che la pagina diventerà virale. Non inventare fatti storici o medici: verificarli prima.
+
+## STILE CAPCUT (approvato dall'utente: "incredibile") — usarlo per comico, curiosità, storia, azione, amicizia
+Esempio completo: esempi/guerra_emu_capcut.html + musica_comica_capcut.py + parole_sottotitoli.py.
+- Sottotitoli parola per parola (font Anton, maiuscolo, bordo nero, parola attiva gialla con "pop"), max 3 parole per gruppo, top 690px.
+  Tempi dalle word_timestamps di audio_transcribe. Se la voce ripete una frase (succede con Cartesia), taglia il pezzo doppio con ffmpeg aselect.
+- Zoom "punch-in" a ogni scena, transizioni a scorrimento con sfocatura, scossoni sui momenti forti, emoji Noto Color Emoji che saltano.
+- Colori vivaci, intro di 1,5 s con titolo grande, finale con "Scrivilo nei commenti".
+- Musica allegra (marcia/pizzicato) + whoosh, pop, rullo di tamburi, trombetta triste, fanfara. Musica con sidechaincompress sotto la voce.
+- Voce: Cartesia Giancarlo speed 1.0 senza abbassare il tono.
+Per horror/mistero restare sullo stile buio di 333_ep2.html.
