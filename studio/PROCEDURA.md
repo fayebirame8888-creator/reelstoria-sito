@@ -1,0 +1,43 @@
+# ReelStoria Studio — procedura giornaliera (3 video al giorno)
+
+Proprietario: Mouhamed Faye. Parla italiano semplice: rispondigli in italiano breve, un passo alla volta.
+
+## Regola principale: SEMPRE la sua approvazione
+Mai pubblicare senza il suo "ok" esplicito in chat. Prepara i video, mandali con SendUserFile, aspetta la risposta.
+Solo dopo l'ok: carica sul sito e programma su TikTok.
+
+## Formato di ogni video
+- Verticale 1080x1920, 30 fps, durata ~67 s (1 minuto e 7). Serie a episodi, finale "continua..." + "Vuoi la parte X? Scrivilo nei commenti".
+- Titolo serie in alto (es. "3:33 · PARTE 2"), sottotitoli grandi (top 720px su 540x960), parole chiave colorate.
+- Immagini che cambiano spesso: 12-16 scene, tagli con flash nero, zoom lenti, grana, vignetta.
+- Personaggi 2D: funzione `ch()` negli esempi (esempi/*.html). Telefono: funzione `phone()`.
+- Il render: pagina HTML con `render(t)` deterministico → `rec.py` (Playwright + /usr/bin/google-chrome, viewport 540x960, scale 2) → JPEG → ffmpeg.
+
+## Generi: mescolare, 3 storie DIVERSE al giorno
+Ruotare tra: horror/mistero (serie 3:33, Il compagno nuovo), comico/assurdo, combattimenti/azione (senza sangue),
+amicizia e compagni leali, curiosità e misteri della storia (fatti veri, verificati con ricerca web),
+"come vede il mondo" una persona con ADHD o una malattia (rispettoso, accurato, niente consigli medici, niente stereotipi).
+Continuare le serie che funzionano (guardare analytics Metricool) + 1 storia nuova.
+
+## Voce (Speko)
+- Voce scelta dall'utente: Cartesia "Giancarlo" voice 029c3c7a-b6d9-44f0-814b-200d849830ff, model sonic-3.5,
+  constraints.allowedProviders.tts=["cartesia"], speed 0.9, intent.language "it".
+- Post-processing per renderla pesante: `asetrate=44100*0.93,aresample=44100,atempo=0.92` (allunga ~x1.17) + `aecho=0.8:0.6:60|120:0.25|0.15`.
+- Per storie comiche si può usare speed 1.0 e meno eco. Per personaggi femminili cercare voci italiane con voices_search.
+- Tempi delle parole: audio_transcribe(language it, word_timestamps true) sul link della sintesi → allineare le scene.
+
+## Suoni e musica (fatti in codice, originali, niente diritti)
+- sfx_horror.py: drone, colpi, battito, scricchiolii, gocce, pioggia, statica. musica_horror.py: carillon, archi, pianoforte.
+- Per altri generi scrivere musica adatta (comico: pizzicato/fagotto in maggiore; azione: percussioni + basso pulsante; emozione: pad + piano lento).
+- Mix: voce volume 1.7, sfx 0.8, musica 1.15 (+aecho), alimiter 0.95. Musica ben udibile ma sotto la voce.
+
+## Pubblicazione (dopo l'ok)
+1. Sito: repo GitHub fayebirame8888-creator/naby-faye-2d (Netlify si aggiorna da solo dal branch main).
+   Copia il video come `nome_epN.mp4`, aggiungi un `<article class="story">` in cima a `#stories` in index.html, commit + push.
+   Il link pubblico diventa https://naby-faye-2d.netlify.app/nome_epN.mp4 (aspetta ~40 s).
+2. TikTok via Metricool: createScheduledPost, blogId 8597119, timezone Europe/Rome, providers [{"network":"tiktok"}],
+   media [link netlify], tiktokData con "title" (obbligatorio) e "isAigc": true, privacy PUBLIC_TO_EVERYONE.
+3. Orari (dati Metricool del profilo): 10:00, 14:00, 18:00. Non mettere due video a meno di 3 ore.
+
+## Onestà
+Non promettere che la pagina diventerà virale. Non inventare fatti storici o medici: verificarli prima.
