@@ -60,3 +60,10 @@ Per horror/mistero restare sullo stile buio di 333_ep2.html.
 - Priorità ai contenuti: storie su malattie e condizioni (es. ADHD, come vede il mondo chi ce l'ha), storie vere, horror, comiche. Informazioni mediche corrette e verificate, tono rispettoso, nessun consiglio medico.
 - Per ogni video scrivi anche il testo di un COMMENTO DA FISSARE, che l'utente incolla e fissa su TikTok, per esempio:
   "Parte 2 domani 👀 Tu cosa avresti fatto?" (senza link e senza pubblicità del kit)
+
+## VOCE PROFESSIONALE (approvata: "perfetto") — per salute, malattie, ADHD, spiegazioni serie
+- Cartesia Giancarlo (029c3c7a-b6d9-44f0-814b-200d849830ff, sonic-3.5), speed 1.0, NESSUN abbassamento di tono, nessuna eco.
+- Dopo la sintesi solo `atempo` per arrivare a ~67 s (es. atempo=1.03). Ritmo approvato: come esempi/adhd_professionale.html.
+- Stile CapCut con colori calmi (verde acqua #1f8a8a), musica lo-fi (musica_lofi_professionale.py), suoni delle situazioni.
+- Finale: invito a commentare + "parlane con un medico" quando si parla di salute.
+- La voce pesante (tono abbassato + eco) si usa SOLO per horror.
