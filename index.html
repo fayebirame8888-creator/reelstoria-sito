@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReelStoria – Prompt per video verticali che raccontano storie</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700;12..96,800&display=swap">
+<style>
+:root{--bg:#F5F3EE;--ink:#17153B;--mut:#5C5A7A;--card:#FFFFFF;--line:#DAD6EA;--brand:#3B2FE0;--brand-ink:#FFFFFF;--hi:#FFD84A;--hi-ink:#17153B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#100F26;--ink:#F2F0FF;--mut:#A9A6CC;--card:#1A1940;--line:#2E2C63;--brand:#8E85FF;--brand-ink:#100F26}}
+:root[data-theme="dark"]{--bg:#100F26;--ink:#F2F0FF;--mut:#A9A6CC;--card:#1A1940;--line:#2E2C63;--brand:#8E85FF;--brand-ink:#100F26}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.55;-webkit-text-size-adjust:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.logo{font-weight:800;font-size:1.35rem;letter-spacing:-.03em;text-decoration:none}
+.logo b{background:var(--hi);color:var(--hi-ink);padding:0 .3em;border-radius:6px;margin-left:2px}
+nav a{margin-left:18px;text-decoration:none;font-size:.95rem;color:var(--mut)}
+nav a:hover{color:var(--ink)}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:700;background:var(--brand);color:var(--brand-ink);padding:14px 26px;border-radius:999px;text-decoration:none}
+.btn.hi{background:var(--hi);color:var(--hi-ink)}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:48px 0 64px}
+h1{font-size:clamp(2.4rem,6.5vw,4.6rem);line-height:1;letter-spacing:-.04em;margin:0 0 20px;font-weight:800}
+.lead{font-size:1.15rem;color:var(--mut);max-width:34em;margin:0 0 26px}
+.cta-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cta-row small{color:var(--mut)}
+.stage{position:relative;aspect-ratio:9/16;max-height:520px;margin:0 auto;width:min(100%,292px);border-radius:28px;overflow:hidden;background:linear-gradient(160deg,#3B2FE0,#1B1470 60%,#0D0A3A);box-shadow:0 0 0 6px var(--ink)}
+.stage .cap{position:absolute;left:0;right:0;bottom:16%;text-align:center;font-weight:800;font-size:2rem;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);padding:0 14px;letter-spacing:-.02em}
+.stage .cap span{background:var(--hi);color:var(--hi-ink);padding:0 .2em;border-radius:6px}
+.stage .time{position:absolute;top:18%;width:100%;text-align:center;font-size:3.6rem;font-weight:800;color:#fff;letter-spacing:-.04em}
+.stage .time small{display:block;font-size:.9rem;font-weight:400;opacity:.7;letter-spacing:0}
+.stage .bar{position:absolute;left:14px;right:14px;bottom:8%;height:5px;border-radius:5px;background:rgba(255,255,255,.25)}
+.stage .bar i{display:block;height:100%;width:0;background:var(--hi);border-radius:5px;animation:fill 6s linear infinite}
+@keyframes fill{to{width:100%}}
+@media (prefers-reduced-motion:reduce){.stage .bar i{animation:none;width:60%}html{scroll-behavior:auto}}
+section{padding:56px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.03em;line-height:1.1;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 28px;max-width:38em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;counter-reset:s;padding:0;list-style:none;margin:0}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;margin-bottom:12px}
+.steps b{display:block;font-size:1.15rem;margin-bottom:4px}
+.steps span{color:var(--mut)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.chip{font:inherit;cursor:pointer;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:7px 15px;border-radius:999px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip em{font-style:normal;opacity:.6;margin-left:6px;font-size:.85em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px}
+.card .thumb{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;display:flex;align-items:flex-end;padding:14px;color:#fff;font-weight:800;font-size:1.25rem;line-height:1.1;letter-spacing:-.02em}
+.card .tag{position:absolute;top:10px;left:10px;background:rgba(0,0,0,.55);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px}
+.card .lock{position:absolute;top:10px;right:10px;background:var(--hi);color:var(--hi-ink);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.8rem}
+.card h3{margin:10px 0 2px;font-size:1rem}
+.card p{margin:0;color:var(--mut);font-size:.88rem}
+.offer{background:var(--brand);color:var(--brand-ink);border-radius:28px;padding:44px 28px;text-align:center;border:0}
+.offer h2{margin-bottom:6px}
+.price{font-size:clamp(3.4rem,10vw,5.5rem);font-weight:800;letter-spacing:-.05em;line-height:1}
+.price small{font-size:1rem;font-weight:400;letter-spacing:0;margin-left:8px;opacity:.85}
+.offer ul{list-style:none;padding:0;margin:22px auto 28px;max-width:30em;text-align:left}
+.offer li{padding:6px 0 6px 28px;position:relative}
+.offer li::before{content:"✓";position:absolute;left:0;font-weight:800}
+.note{margin-top:14px;font-size:.9rem;min-height:1.4em}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:700;font-size:1.05rem}
+details p{margin:10px 0 0;color:var(--mut);max-width:42em}
+footer{padding:36px 0 48px;color:var(--mut);font-size:.88rem;border-top:1px solid var(--line)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:24px}.steps{grid-template-columns:1fr}nav a:not(.keep){display:none}.stage{max-height:440px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#top">Reel<b>Storia</b></a>
+  <nav><a href="#catalogo">Catalogo</a><a href="#come">Come funziona</a><a href="#faq">Domande</a><a class="keep" href="#offerta">Prezzo</a></nav>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>Video verticali che raccontano storie. Pronti in pochi minuti.</h1>
+    <p class="lead">Un kit di 4 prompt in italiano per creare reel e TikTok. Copi il prompt, lo dai a Claude Code, scegli l'argomento e ottieni il tuo video. Non include video già pronti: i video li crei tu. Serve Claude Code.</p>
+    <div class="cta-row">
+      <a class="btn hi" href="#offerta">Ottieni il kit a 6,90 €</a>
+      <small>Un solo pagamento, nessun abbonamento</small>
+    </div>
+  </div>
+  <div class="stage" aria-label="Esempio di video creato con il kit: Horror a scelta">
+    <video src="horror_scelta.mp4" muted loop playsinline autoplay controls preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video>
+  </div>
+</div>
+
+<section id="come">
+  <h2>Come funziona</h2>
+  <p class="sub">Non serve saper programmare. Ogni prompt è già scritto: tu scegli solo l’argomento.</p>
+  <ol class="steps">
+    <li><b>Scegli uno stile</b><span>Apri il PDF e scegli lo stile che si adatta al tuo canale.</span></li>
+    <li><b>Copia il prompt</b><span>Incolla il testo in Claude Code e scrivi l’argomento del video. Serve un abbonamento a Claude.</span></li>
+    <li><b>Ottieni il video</b><span>Esporti il file MP4 verticale e lo pubblichi dove vuoi.</span></li>
+  </ol>
+</section>
+
+<section id="catalogo">
+  <h2>I 4 stili inclusi</h2>
+  <p class="sub">Le immagini sono anteprime illustrative, non video. Ogni stile ha il suo prompt nel PDF.</p>
+  <div class="filters" id="filters" role="group" aria-label="Filtra per categoria"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="offerta" style="border-top:0">
+  <div class="offer">
+    <h2>Il kit completo</h2>
+    <div class="price">6,90 €<small>una tantum</small></div>
+    <ul>
+      <li>4 stili con un prompt pronto da copiare</li>
+      <li>Un prompt, tutti gli argomenti che vuoi</li>
+      <li>Guida passo passo, dall’installazione di Claude Code al file MP4</li>
+      <li>PDF da scaricare subito dopo l’acquisto</li>
+      <li>Non include video già pronti. Serve Claude Code.</li>
+    </ul>
+    <button class="btn hi" id="buy" type="button">Compra il kit</button>
+    <div class="note" id="note" role="status"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Domande frequenti</h2>
+  <details><summary>Devo saper programmare?</summary><p>No. Copi il prompt, lo incolli in Claude Code e scrivi di cosa vuoi parlare. La guida spiega ogni passaggio.</p></details>
+  <details><summary>Ricevo video già pronti?</summary><p>No. Ricevi i prompt: i video li crei tu con Claude Code, sull’argomento che scegli.</p></details>
+  <details><summary>Cosa mi serve?</summary><p>Un computer e Claude Code, che richiede un abbonamento a Claude. Il PDF spiega come iniziare.</p></details>
+  <details><summary>Pago ogni mese?</summary><p>No. Paghi 6,90 € una sola volta e tieni l’accesso a tutto il catalogo.</p></details>
+  <details><summary>Quanti video posso creare?</summary><p>Quanti ne vuoi. Il prompt resta tuo e puoi riusarlo con argomenti diversi. Il risultato dipende dall’argomento e da Claude Code.</p></details>
+  <details><summary>Posso pubblicare i video sui social?</summary><p>Sì, i video che crei sono tuoi e puoi pubblicarli dove vuoi, nel rispetto delle regole di ogni piattaforma.</p></details>
+  <details><summary>Come ricevo l’accesso dopo l’acquisto?</summary><p>Subito dopo il pagamento Gumroad ti manda via email il link per scaricare il PDF con i prompt e la guida.</p></details>
+</section>
+</main>
+
+<footer>© ReelStoria. Tutti i diritti riservati.</footer>
+</div>
+
+<script>
+var CHECKOUT_URL = "https://fayebirame0.gumroad.com/l/qzdjb"; // Incolla qui il link di pagamento (Stripe, Gumroad, Lemon Squeezy)
+var items=[
+ ["Storie dal POV","Storie dal POV","3D","linear-gradient(160deg,#1E6B5B,#0A1F2E)"],
+ ["Horror a scelta","Horror a scelta","2D","linear-gradient(160deg,#8A1F1F,#1A0A0A)"],
+ ["Spiegazione animata","Spiegazioni","2D","linear-gradient(160deg,#2B6CE0,#0B1B5C)"],
+ ["Motivazione","Motivazione","2D","linear-gradient(160deg,#E0762B,#5C1B2E)"]
+];
+var cats=["Tutti","2D","3D","Storie dal POV","Horror a scelta","Spiegazioni","Motivazione"];
+var cur="Tutti";
+function count(c){return items.filter(function(i){return c==="Tutti"||i[1]===c||i[2]===c}).length}
+function render(){
+  var f=document.getElementById("filters");f.innerHTML="";
+  cats.forEach(function(c){var b=document.createElement("button");b.className="chip";b.type="button";
+    b.setAttribute("aria-pressed",c===cur);b.innerHTML=c+"<em>"+count(c)+"</em>";
+    b.onclick=function(){cur=c;render()};f.appendChild(b)});
+  var g=document.getElementById("grid");g.innerHTML="";
+  items.filter(function(i){return cur==="Tutti"||i[1]===cur||i[2]===cur}).forEach(function(i){
+    var d=document.createElement("article");d.className="card";
+    var vf={"Horror a scelta":"horror_scelta.mp4","Storie dal POV":"storie_pov.mp4","Spiegazione animata":"spiegazione.mp4","Motivazione":"motivazione.mp4"}[i[0]];
+    var vid=vf?'<video src="'+vf+'" muted loop playsinline autoplay preload="metadata" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>':'';
+    d.innerHTML='<div class="thumb" style="background:'+i[3]+'">'+vid+'<span class="tag">'+i[2]+'</span>'+(vid?'':i[0])+'</div><h3>'+i[0]+'</h3><p>'+i[1]+'</p>';
+    g.appendChild(d)});
+}
+render();
+document.getElementById("buy").onclick=function(){
+  if(CHECKOUT_URL){location.href=CHECKOUT_URL}
+  else{document.getElementById("note").textContent="Il pagamento non è ancora collegato: aggiungi il link di checkout."}
+};
+</script>
+</body>
+</html>
