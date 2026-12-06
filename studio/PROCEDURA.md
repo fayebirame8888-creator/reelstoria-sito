@@ -33,7 +33,9 @@ Continuare le serie che funzionano (guardare analytics Metricool) + 1 storia nuo
 
 ## Pubblicazione (dopo l'ok)
 1. Sito: repo GitHub fayebirame8888-creator/naby-faye-2d, pubblicato con GitHub Pages: https://fayebirame8888-creator.github.io/naby-faye-2d/ (si aggiorna da solo dal branch main in ~1 minuto). Netlify NON si usa più (crediti finiti).
-   Copia il video come `nome_epN.mp4`, aggiungi un `<article class="story">` in cima a `#stories` in index.html, commit + push.
+   Copia il video come `nome_epN.mp4`, crea la copertina `thumbs/nome_epN.jpg` (ffmpeg -ss <secondo con immagine forte> -frames:v 1 -vf scale=360:640 -q:v 4),
+   e aggiungi UNA riga IN CIMA all'array `STORIES` in index.html: {file, title, shelf: "horror" | "vere" | altri scaffali, dur, date}.
+   Per un genere nuovo (es. "risate", "amicizia", "adhd") aggiungi anche uno scaffale nell'array `SHELVES` (id, title, sub). Commit + push.
    Il link pubblico diventa https://fayebirame8888-creator.github.io/naby-faye-2d/nome_epN.mp4 (aspetta ~1 minuto; in alternativa https://raw.githubusercontent.com/fayebirame8888-creator/naby-faye-2d/main/nome_epN.mp4).
 2. TikTok via Metricool: createScheduledPost, blogId 8597119, timezone Europe/Rome, providers [{"network":"tiktok"}],
    media [link netlify], tiktokData con "title" (obbligatorio) e "isAigc": true, privacy PUBLIC_TO_EVERYONE.
