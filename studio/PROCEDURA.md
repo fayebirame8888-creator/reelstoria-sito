@@ -32,9 +32,9 @@ Continuare le serie che funzionano (guardare analytics Metricool) + 1 storia nuo
 - Mix: voce volume 1.7, sfx 0.8, musica 1.15 (+aecho), alimiter 0.95. Musica ben udibile ma sotto la voce.
 
 ## Pubblicazione (dopo l'ok)
-1. Sito: repo GitHub fayebirame8888-creator/naby-faye-2d (Netlify si aggiorna da solo dal branch main).
+1. Sito: repo GitHub fayebirame8888-creator/naby-faye-2d, pubblicato con GitHub Pages: https://fayebirame8888-creator.github.io/naby-faye-2d/ (si aggiorna da solo dal branch main in ~1 minuto). Netlify NON si usa più (crediti finiti).
    Copia il video come `nome_epN.mp4`, aggiungi un `<article class="story">` in cima a `#stories` in index.html, commit + push.
-   Il link pubblico diventa https://naby-faye-2d.netlify.app/nome_epN.mp4 (aspetta ~40 s).
+   Il link pubblico diventa https://fayebirame8888-creator.github.io/naby-faye-2d/nome_epN.mp4 (aspetta ~1 minuto; in alternativa https://raw.githubusercontent.com/fayebirame8888-creator/naby-faye-2d/main/nome_epN.mp4).
 2. TikTok via Metricool: createScheduledPost, blogId 8597119, timezone Europe/Rome, providers [{"network":"tiktok"}],
    media [link netlify], tiktokData con "title" (obbligatorio) e "isAigc": true, privacy PUBLIC_TO_EVERYONE.
 3. Orari (dati Metricool del profilo): 10:00, 14:00, 18:00. Non mettere due video a meno di 3 ore.
